@@ -1,5 +1,4 @@
 #define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
 
 #include <windows.h>
 #include <winhttp.h>
@@ -18,6 +17,9 @@
 #include <backends/imgui_impl_dx11.h>
 #include <backends/imgui_impl_win32.h>
 #include <imgui.h>
+
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(
+    HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
 
 #include <ll/api/memory/Hook.h>
 #include <ll/api/mod/NativeMod.h>
@@ -428,7 +430,7 @@ private:
     int mUiBottomMargin = 95;
     int mUiOffset = 0;
 
-    std::mutex mStateMutex;
+    mutable std::mutex mStateMutex;
     std::vector<LyricLine> mLyrics;
     std::string mStatus{"Enter a song title and artist, then fetch lyrics."};
     Clock::time_point mTrackStart{};

@@ -1,10 +1,10 @@
 format = 4
 id = "github.com/rahafburghli-wq/Lyrics-mod-port"
-version = "0.1.0"
+version = "0.1.1"
 
 [info]
 name = "Show the Lyrics"
-description = "Synchronized song lyrics in the LeviLauncher Android HUD."
+description = "Synchronized song lyrics for LeviLauncher Android and LeviLamina Windows clients."
 tags = ["utility", "minecraft", "lyrics"]
 
 [[variants.client]]
@@ -17,3 +17,15 @@ platform = "android-arm64"
 [[variants.client.assets]]
 type = "mcmod"
 urls = ["https://github.com/rahafburghli-wq/Lyrics-mod-port/releases/download/v{{version}}/show-the-lyrics-client-android-arm64.zip"]
+
+[[variants.client]]
+side = "client"
+platform = "win-x64"
+
+[variants.client.deps]
+"github.com/LiteLDev/LeviLamina" = "26.60.14"
+
+[[variants.client.assets]]
+type = "zip"
+urls = ["https://github.com/rahafburghli-wq/Lyrics-mod-port/releases/download/v{{version}}/show-the-lyrics-client-windows-x64.zip"]
+place = [{ src = "ShowTheLyrics/", dest = "mods/ShowTheLyrics/" }]

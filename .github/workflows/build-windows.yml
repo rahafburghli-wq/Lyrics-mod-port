@@ -1,0 +1,75 @@
+name: Build Windows LeviLamina Client
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build Android LeviPack"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-client:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'release/v0.1.1')
+    name: Build LeviLamina client (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Windows LeviLamina manifest
+        shell: pwsh
+        run: Copy-Item manifest.windows.json manifest.json -Force
+
+      - name: Setup xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+
+      - name: Setup LLVM
+        uses: ZhongRuoyu/setup-llvm@v0
+        with:
+          llvm-version: 22
+
+      - name: Update xmake repositories
+        run: xmake repo -u
+
+      - name: Configure Windows client target
+        run: xmake f -a x64 -m release -p windows -v --target_type=client -y
+
+      - name: Build Windows client DLL package
+        run: xmake -v -y
+
+      - name: Verify package
+        shell: pwsh
+        run: |
+          $package = "bin/ShowTheLyrics"
+          if (!(Test-Path "$package/ShowTheLyrics.dll")) {
+            throw "ShowTheLyrics.dll was not produced."
+          }
+          if (!(Test-Path "$package/manifest.json")) {
+            throw "LeviLamina manifest was not produced."
+          }
+          Get-ChildItem $package -Recurse | Format-Table FullName, Length
+
+      - name: Package Windows x64 release ZIP
+        shell: pwsh
+        run: Compress-Archive -Path "bin/ShowTheLyrics" -DestinationPath "show-the-lyrics-client-windows-x64.zip" -Force
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: show-the-lyrics-windows-x64
+          path: show-the-lyrics-client-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach Windows build to GitHub Release
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'release/v0.1.1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.1
+          files: show-the-lyrics-client-windows-x64.zip

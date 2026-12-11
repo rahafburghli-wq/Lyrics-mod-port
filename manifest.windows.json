@@ -1,0 +1,7 @@
+{
+  "name": "ShowTheLyrics",
+  "entry": "ShowTheLyrics.dll",
+  "version": "0.1.1",
+  "type": "native",
+  "platform": "windows-x64"
+}

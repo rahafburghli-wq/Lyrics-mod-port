@@ -29,6 +29,15 @@ jobs:
       - name: Setup xmake
         uses: xmake-io/github-action-setup-xmake@v1
 
+      - name: Cache xmake packages
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/AppData/Local/.xmake
+          key: xmake-${{ hashFiles('xmake.lua') }}
+          restore-keys: |
+            xmake-
+
       - name: Setup LLVM
         uses: ZhongRuoyu/setup-llvm@v0
         with:

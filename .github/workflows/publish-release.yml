@@ -1,0 +1,41 @@
+name: Publish Show the Lyrics Release
+
+on:
+  create:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: github.event.ref_type == 'branch' && github.event.ref == 'release-fast/v0.1.0'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the verified ARM64 build
+        uses: actions/download-artifact@v4
+        with:
+          name: show-the-lyrics-android-arm64
+          run-id: 48797779655
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: dist/arm64-v8a
+
+      - name: Check release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/arm64-v8a/show-the-lyrics.levipack
+          test -s dist/arm64-v8a/show-the-lyrics-client-android-arm64.zip
+          ls -lh dist/arm64-v8a/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          target_commitish: main
+          name: Show the Lyrics v0.1.0
+          generate_release_notes: true
+          files: |
+            dist/arm64-v8a/show-the-lyrics.levipack
+            dist/arm64-v8a/show-the-lyrics-client-android-arm64.zip

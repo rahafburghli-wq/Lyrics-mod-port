@@ -458,7 +458,8 @@ private:
     std::string mStatus{"Enter a song title and artist in settings."};
     Clock::time_point mTrackStart{};
 
-    std::jthread mRenderThread;
+    std::thread mRenderThread;
+    std::atomic_bool mRenderStop{false};
     std::mutex mFetchMutex;
     std::thread mFetchThread;
     std::atomic_bool mFetchDone{true};
@@ -586,8 +587,9 @@ private:
 
     void startRenderer() {
         if (mRenderThread.joinable()) return;
-        mRenderThread = std::jthread([this](std::stop_token stopToken) {
-            while (!stopToken.stop_requested()) {
+        mRenderStop.store(false);
+        mRenderThread = std::thread([this]() {
+            while (!mRenderStop.load()) {
                 renderFrame();
                 std::this_thread::sleep_for(std::chrono::milliseconds(50));
             }
@@ -597,7 +599,7 @@ private:
 
     void stopRenderer() {
         if (mRenderThread.joinable()) {
-            mRenderThread.request_stop();
+            mRenderStop.store(true);
             mRenderThread.join();
         }
         clearOverlay();

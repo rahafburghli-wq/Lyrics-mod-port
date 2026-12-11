@@ -33,7 +33,7 @@ HOST_BUILD="$ROOT/build/host-$BUILD_TYPE"
 ANDROID_BUILD="$ROOT/build/android-$ABI-$BUILD_TYPE"
 DIST_DIR="$ROOT/dist/$ABI"
 PACKAGE_DIR="$DIST_DIR/show-the-lyrics"
-LEVILAMINA_ASSET="$DIST_DIR/show-the-lyrics-client-android-$ABI.zip"
+LEVILAMINA_ASSET="$DIST_DIR/show-the-lyrics-client-android-arm64.zip"
 
 cmake -S "$ROOT" -B "$HOST_BUILD" -G Ninja \
   -DCMAKE_BUILD_TYPE="$BUILD_TYPE" \

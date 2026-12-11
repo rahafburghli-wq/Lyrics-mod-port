@@ -1,7 +1,8 @@
 name: Publish Show the Lyrics Release
 
 on:
-  create:
+  push:
+    branches: ["release-fast/v0.1.0"]
 
 permissions:
   actions: read
@@ -9,7 +10,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.event.ref_type == 'branch' && github.event.ref == 'release-fast/v0.1.0'
+    if: github.ref == 'refs/heads/release-fast/v0.1.0'
     runs-on: ubuntu-latest
     steps:
       - name: Download the verified ARM64 build

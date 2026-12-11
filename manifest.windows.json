@@ -1,7 +1,7 @@
 {
-  "name": "ShowTheLyrics",
-  "entry": "ShowTheLyrics.dll",
-  "version": "0.1.1",
+  "name": "${modName}",
+  "entry": "${modFile}",
+  "version": "${modVersion}",
   "type": "native",
-  "platform": "windows-x64"
+  "platform": "${modPlatform}"
 }

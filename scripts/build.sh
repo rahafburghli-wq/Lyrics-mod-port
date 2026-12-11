@@ -33,6 +33,7 @@ HOST_BUILD="$ROOT/build/host-$BUILD_TYPE"
 ANDROID_BUILD="$ROOT/build/android-$ABI-$BUILD_TYPE"
 DIST_DIR="$ROOT/dist/$ABI"
 PACKAGE_DIR="$DIST_DIR/show-the-lyrics"
+LEVILAMINA_ASSET="$DIST_DIR/show-the-lyrics-client-android-$ABI.zip"
 
 cmake -S "$ROOT" -B "$HOST_BUILD" -G Ninja \
   -DCMAKE_BUILD_TYPE="$BUILD_TYPE" \
@@ -56,11 +57,13 @@ cp "$ANDROID_BUILD/out/$ABI/libshow_the_lyrics.so" \
 "$HOST_BUILD/lyrics_config_gen" "$PACKAGE_DIR"
 
 mkdir -p "$DIST_DIR"
-rm -f "$DIST_DIR/show-the-lyrics.levipack"
+rm -f "$DIST_DIR/show-the-lyrics.levipack" "$LEVILAMINA_ASSET"
 (
   cd "$PACKAGE_DIR"
   zip -qr "$DIST_DIR/show-the-lyrics.levipack" .
+  zip -qr "$LEVILAMINA_ASSET" .
 )
 
-echo "Built: $DIST_DIR/show-the-lyrics.levipack"
+echo "Built LeviPack: $DIST_DIR/show-the-lyrics.levipack"
+echo "Built release asset: $LEVILAMINA_ASSET"
 unzip -l "$DIST_DIR/show-the-lyrics.levipack"

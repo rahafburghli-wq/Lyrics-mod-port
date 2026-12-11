@@ -1,6 +1,6 @@
 {
   "type": "preload-native",
-  "name": "Show the Lyrics",
+  "name": "Show_the_Lyrics",
   "author": "Community LeviPack Port",
   "version": "0.1.0",
   "entry": "libshow_the_lyrics.so",

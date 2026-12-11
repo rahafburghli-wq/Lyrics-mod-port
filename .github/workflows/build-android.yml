@@ -3,10 +3,11 @@ name: Build Android LeviPack
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android-arm64:
@@ -38,10 +39,21 @@ jobs:
           chmod +x scripts/build.sh
           ./scripts/build.sh
 
-      - name: Upload LeviPack artifact
+      - name: Upload LeviPack artifacts
         uses: actions/upload-artifact@v4
         with:
           name: show-the-lyrics-android-arm64
-          path: dist/arm64-v8a/show-the-lyrics.levipack
+          path: |
+            dist/arm64-v8a/show-the-lyrics.levipack
+            dist/arm64-v8a/show-the-lyrics-client-android-arm64.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish tagged GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/arm64-v8a/show-the-lyrics.levipack
+            dist/arm64-v8a/show-the-lyrics-client-android-arm64.zip

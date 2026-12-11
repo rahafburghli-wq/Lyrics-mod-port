@@ -74,6 +74,14 @@ if(NOT ANDROID)
 endif()
 
 if(ANDROID)
+    option(SHOW_THE_LYRICS_LINK_PRELOADER
+        "Build and link the local Preloader Android runtime target" ON)
+
+    if(SHOW_THE_LYRICS_LINK_PRELOADER AND NOT TARGET preloader)
+        add_subdirectory("${PRELOADER_ANDROID_ROOT}"
+            "${CMAKE_BINARY_DIR}/_preloader_android")
+    endif()
+
     set(CMAKE_LIBRARY_OUTPUT_DIRECTORY
         "${CMAKE_BINARY_DIR}/out/${ANDROID_ABI}")
     find_library(ANDROID_LOG_LIB log)
@@ -88,7 +96,11 @@ if(ANDROID)
         target_link_libraries(show_the_lyrics PRIVATE "${ANDROID_LOG_LIB}")
     endif()
 
-    # Preloader resolves the exported pl:: API symbols when it loads the mod.
-    target_link_options(show_the_lyrics PRIVATE
-        -Wl,--unresolved-symbols=ignore-all)
+    if(TARGET preloader)
+        target_link_libraries(show_the_lyrics PRIVATE preloader)
+    else()
+        # Allows runtime resolution when linking against the host's Preloader.
+        target_link_options(show_the_lyrics PRIVATE
+            -Wl,--unresolved-symbols=ignore-all)
+    endif()
 endif()

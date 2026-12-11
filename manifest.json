@@ -1,0 +1,8 @@
+{
+  "type": "preload-native",
+  "name": "Show the Lyrics",
+  "author": "Community LeviPack Port",
+  "version": "0.1.0",
+  "entry": "libshow_the_lyrics.so",
+  "minecraft_versions": ["26.70"]
+}
